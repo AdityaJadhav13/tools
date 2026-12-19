@@ -3,6 +3,9 @@
 - Fix `HostedDetails` `==` and `hashCode` throwing a null check error when the
   object has no declared name and was not created by `Pubspec.parse`, for
   example `HostedDetails(null, uri)` or `HostedDetails.fromJson('<url>')`.
+- Fix `HostedDetails.toJson` writing `"url": "null"` when the hosted block has
+  no `url`. The key is now omitted, so the output parses back to an equal
+  dependency.
 
 ## 1.7.0
 
